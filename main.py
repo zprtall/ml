@@ -1,9 +1,9 @@
 import math
 
-alpha = 0.01
+alpha = 0.5
 w1, w2, b = 0.1, 0.1, 0.5
-epochs = 1000
-
+loss = 1
+e = 0
 data = [
     ((-1, 0), 0), ((-1, 3), 0), ((-7, 2), 0), ((2, 4), 0),
     ((8, 5), 1), ((7, 8), 1), ((8, 7), 1), ((5, 5), 1),
@@ -17,8 +17,7 @@ def sigmoid_deriv(s):
     e = math.exp(-s)
     return e / ((e + 1) ** 2)
 
-def epoch(w1, w2, b):
-    loss = 0.0
+def epoch(w1, w2, b, loss):
     dw1 = dw2 = db = 0.0
 
     for (x1, x2), ti in data:
@@ -36,10 +35,12 @@ def epoch(w1, w2, b):
         b -= alpha * db / n
     return w1, w2, b, loss / n
 
-for e in range(epochs):
-    w1, w2, b, loss = epoch(w1, w2, b)
-    if e % 100 == 0:
-        print(f"эпоха {e}: loss = {loss:.4f}")
+
+
+while(loss>0.01):
+    w1, w2, b, loss = epoch(w1, w2, b, loss)
+    e += 1
+    print(f"эпоха {e}: loss = {loss:.4f}")
 
 print(f"\nитог: w1={w1:.3f}, w2={w2:.3f}, b={b:.3f}, loss={loss:.4f}")
 
