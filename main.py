@@ -31,9 +31,9 @@ def epoch(w1, w2, b):
         dw2 += g * x2
         db  -= g
 
-    w1 -= alpha * dw1 / n
-    w2 -= alpha * dw2 / n
-    b  -= alpha * db  / n
+        w1 -= alpha * dw1 / n
+        w2 -= alpha * dw2 / n
+        b -= alpha * db / n
     return w1, w2, b, loss / n
 
 for e in range(epochs):
@@ -46,4 +46,5 @@ print(f"\nитог: w1={w1:.3f}, w2={w2:.3f}, b={b:.3f}, loss={loss:.4f}")
 while True:
     a, c = map(float, input().split())
     s = a * w1 + c * w2 - b
-    print(f"{sigmoid(s):.0f}")
+    p = sigmoid(s)
+    print(1 if p >= 0.5 else 0)
