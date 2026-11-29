@@ -58,7 +58,7 @@ def recall(w1, w2, b):
     return tp/(tp + fn)
 
 def f1(w1, w2, b):
-    return (precision(w1, w2, b) * recall(w1, w2, b)) / (recall(w1, w2, b) + precision(w1, w2, b))
+    return 2 * ((precision(w1, w2, b) * recall(w1, w2, b)) / (recall(w1, w2, b) + precision(w1, w2, b)))
 
 
 
