@@ -35,6 +35,31 @@ def epoch(w1, w2, b, loss):
         b -= alpha * db / n
     return w1, w2, b, loss / n
 
+def precision(w1, w2, b):
+    tp = fp = 0
+    for (x1, x2), ti in data:
+        s = x1 * w1 + x2 * w2 - b
+        yi = sigmoid(s)
+        if (1 if yi >= 0.5 else 0) == ti == 1:
+            tp += 1
+        if (1 if yi >= 0.5 else 0) and ti == 0:
+            fp += 1
+    return tp/(tp + fp)
+
+def recall(w1, w2, b):
+    tp = fn = 0
+    for (x1, x2), ti in data:
+        s = x1 * w1 + x2 * w2 - b
+        yi = sigmoid(s)
+        if (1 if yi >= 0.5 else 0) == ti == 1:
+            tp += 1
+        if (1 if yi >= 0.5 else 0) == 0 and ti == 1:
+            fn += 1
+    return tp/(tp + fn)
+
+def f1(w1, w2, b):
+    return (precision(w1, w2, b) * recall(w1, w2, b)) / (recall(w1, w2, b) + precision(w1, w2, b))
+
 
 
 while(loss>0.01):
@@ -43,6 +68,7 @@ while(loss>0.01):
     print(f"эпоха {e}: loss = {loss:.4f}")
 
 print(f"\nитог: w1={w1:.3f}, w2={w2:.3f}, b={b:.3f}, loss={loss:.4f}")
+print(f"Precision={precision(w1, w2, b)} \nRecall={recall(w1, w2, b)} \nF1={f1(w1, w2, b)}")
 
 while True:
     a, c = map(float, input().split())
